@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>صدى — أغانٍ بثلاثة أبعاد</title>
+<meta name="description" content="صدى: شغّل أغانيك الحقيقية وشاهد المجسم ثلاثي الأبعاد يتحرك مع الإيقاع.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;800&family=Montserrat:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#E9EAEE;--fg:#0E0F14;--m:#5f6270;--ln:rgba(14,15,20,.16);--cy:#38E8FF;--rd:#E5232F;--e:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--fg);font:400 17px/1.7 Tajawal,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0;z-index:-1;opacity:var(--gl,0);background:radial-gradient(60% 70% at 25% 55%,rgba(255,45,60,.5),transparent 70%),radial-gradient(50% 50% at 90% 10%,rgba(56,232,255,.12),transparent)}
+button,label{font:inherit;color:inherit;background:none;border:0;cursor:pointer}.n{font-family:Montserrat,Tajawal,sans-serif}.m{color:var(--m)}
+:focus-visible{outline:2px solid var(--cy);outline-offset:3px;border-radius:8px}
+#sc{height:480vh}.stk{position:sticky;top:0;height:100vh;overflow:hidden}
+#c{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+#wm{position:absolute;left:0;bottom:-.14em;width:100vw;text-align:center;font:800 clamp(150px,33vw,470px)/.9 Tajawal;z-index:1;pointer-events:none;will-change:transform}
+.trk{position:absolute;inset:0;width:400vw;display:flex;direction:ltr;z-index:3;will-change:transform}
+.pn{flex:0 0 100vw;height:100%;direction:rtl;display:flex;align-items:center;padding:0 clamp(24px,6vw,96px)}
+.bx{width:min(1000px,100%);margin:auto}
+nav{position:fixed;inset-inline:0;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(24px,5vw,64px)}
+.lg{font-weight:800;font-size:26px;display:flex;align-items:center;gap:10px;cursor:pointer}.lg i{width:22px;height:22px;background:var(--rd);border-radius:6px}
+nav div{display:flex;gap:26px;align-items:center;font-size:15px}
+.lk{background:linear-gradient(currentColor,currentColor) 50% 100%/0 1px no-repeat;transition:background-size .3s var(--e);padding-block:4px}.lk:hover{background-size:100% 1px}
+.bt{display:inline-flex;align-items:center;gap:10px;padding:12px 26px;border-radius:99px;background:var(--fg);color:var(--bg);font-weight:500;text-decoration:none;transition:scale .2s var(--e)}
+.bt:active{scale:.95}.bt.o{background:none;color:var(--fg);border:1px solid var(--ln)}.bt.rd{background:var(--rd);color:#fff}.bt.sm{padding:8px 20px;font-size:14px}
+h1{font:800 clamp(42px,6vw,84px)/1.1 Tajawal}h2{font:800 clamp(34px,5vw,64px)/1.15 Tajawal}
+.hc{max-width:430px}.hc p{margin:20px 0 28px;color:var(--m)}.bs{display:flex;gap:12px;flex-wrap:wrap}
+.fx{opacity:0;translate:0 24px;transition:opacity .9s var(--e) calc(.4s + var(--i)*.12s),translate .9s var(--e) calc(.4s + var(--i)*.12s)}.go .fx{opacity:1;translate:none}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:24px;flex-wrap:wrap}.sh p{color:var(--m)}
+#rows{max-height:58vh;overflow:auto;scrollbar-width:none}
+.rw{display:grid;grid-template-columns:44px 1fr 130px 48px;gap:16px;align-items:center;padding:16px 0;border-top:1px solid var(--ln);cursor:pointer;transition:padding .4s var(--e),color .3s}
+.rw b{font-size:clamp(19px,2.4vw,28px);font-weight:800}.rw small{display:block;font:400 14px Tajawal;color:var(--m)}
+.rw:hover,.rw.on{padding-inline-start:16px;color:var(--cy)}.rw button{width:42px;height:42px;border-radius:50%;border:1px solid currentColor;font-size:13px}
+.rw.on button{background:var(--cy);color:#0A0B10;border-color:var(--cy)}
+.pg{height:5px;background:var(--ln);border-radius:5px;cursor:pointer;position:relative;margin:22px 0 14px}.pg i{position:absolute;inset-block:0;inset-inline-start:0;width:0;background:var(--cy);border-radius:5px;box-shadow:0 0 14px var(--cy)}
+.bars{display:flex;gap:6px;height:70px;align-items:flex-end;margin:20px 0}.bars i{width:10px;height:100%;background:var(--cy);border-radius:5px;transform-origin:bottom;transform:scaleY(.06);box-shadow:0 0 14px var(--cy)}
+.ct{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.ib{width:48px;height:48px;border-radius:50%;border:1px solid var(--ln);font-size:16px}
+.cta h2{color:var(--cy);max-width:560px;margin-bottom:28px}
+.bd{position:absolute;top:0;inset-inline-end:12%;transform-origin:50% 0;animation:sw 4.5s ease-in-out infinite}.bd::before{content:"";display:block;width:2px;height:150px;background:var(--m);margin:auto}
+.bd div{width:150px;aspect-ratio:3/4.2;border-radius:14px;background:#0b0b0e;border:1px solid var(--ln);display:grid;place-items:center;font:800 40px Tajawal;color:#fff;box-shadow:0 20px 60px rgba(0,0,0,.45)}@keyframes sw{50%{rotate:5deg}0%,100%{rotate:-5deg}}
+#pb{position:absolute;bottom:0;inset-inline:0;height:3px;z-index:5;background:var(--ln)}#pb i{display:block;height:100%;width:100%;background:var(--rd);transform:scaleX(0);transform-origin:left}
+#ts{position:fixed;bottom:24px;inset-inline-start:24px;z-index:30;background:#16161c;color:#fff;border-radius:12px;padding:12px 20px;font-size:15px;opacity:0;translate:0 12px;transition:.4s var(--e);pointer-events:none}#ts.o{opacity:1;translate:none}
+@media(max-width:800px){nav div .lk{display:none}.rw{grid-template-columns:34px 1fr 44px}.rw .m{display:none}.rw{padding:12px 0}.pn.h{align-items:flex-end;padding-bottom:12vh}.bd{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation:none!important}.fx{opacity:1;translate:none}}
+</style>
+</head>
+<body>
+<nav><div class="lg" id="lg"><i></i>صدى</div><div><button class="lk" data-g="1">الأغاني</button><button class="lk" data-g="2">يُشغَّل الآن</button><label class="bt sm" for="fi">أضف أغانيك</label></div></nav>
+<input type="file" id="fi" accept="audio/*" multiple hidden>
+<div id="sc"><div class="stk">
+ <div id="wm" aria-hidden="true">صدى</div>
+ <canvas id="c" aria-hidden="true"></canvas>
+ <div class="trk" id="trk">
+  <section class="pn h"><div class="hc">
+   <h1 class="fx" style="--i:0">موسيقى تشعر بها.</h1>
+   <p class="fx" style="--i:1">شغّل أغانيك الحقيقية، وشاهد المجسم والسلسلة والمكعبات تتحرك مع كل إيقاع. مرّر للأسفل لتتحرك الصفحة جانبياً.</p>
+   <div class="bs fx" style="--i:2"><button class="bt" id="go">ابدأ الاستماع</button><button class="bt o" data-g="1">القائمة</button></div>
+  </div></section>
+  <section class="pn"><div class="bx">
+   <div class="sh"><div><h2>الأغاني</h2><p>اضغط على أي أغنية للتشغيل، أو أضف أغانيك من جهازك.</p></div><label class="bt o sm" for="fi">أضف أغانيك</label></div>
+   <div id="rows"></div>
+  </div></section>
+  <section class="pn"><div class="bx">
+   <h2 id="nt">اختر أغنية</h2><p id="na" class="m">لم يبدأ التشغيل بعد.</p>
+   <div class="bars" id="bars" aria-hidden="true"></div>
+   <div class="pg" id="pg" role="slider" aria-label="موضع التشغيل"><i id="pi"></i></div>
+   <div class="ct"><button class="ib" id="pv" aria-label="السابقة">⏮</button><button class="bt rd" id="pp">▶ تشغيل</button><button class="ib" id="nx" aria-label="التالية">⏭</button><span class="n m" id="tm">0:00 / 0:00</span></div>
+  </div></section>
+  <section class="pn cta" style="position:relative"><div class="bx"><h2>شغّل أي أغنية، عشوائياً.</h2><div class="bs"><button class="bt" id="sf">شغّل عشوائياً</button><label class="bt o" for="fi">أضف أغانيك</label></div></div><div class="bd" aria-hidden="true"><div>صدى</div></div></section>
+ </div>
+ <div id="pb"><i id="pbi"></i></div>
+</div></div>
+<div id="ts" role="status"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=(s,e=document)=>e.querySelector(s),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* ===== الأغاني: ضع ملفاتك في مجلد songs/ وأضفها هنا، أو أضفها من الزر في الموقع =====
+   مثال: {t:'اسم الأغنية',a:'الفنان',g:'النوع',src:'songs/name.mp3'}
+   الروابط الحالية أغانٍ تجريبية من SoundHelix لاختبار الموقع، استبدلها بأغانٍ مرخّصة لك. */
+const TR=[1,2,3,4,5,6].map(n=>({t:'SoundHelix '+n,a:'SoundHelix',g:'إلكتروني · تجريبي',src:`https://www.soundhelix.com/examples/mp3/SoundHelix-Song-${n}.mp3`}));
+let A=null,ctx,an,fd=new Uint8Array(32),AN=false,cur=-1,lvl=0,lt=0;
+const fm=s=>isFinite(s)?(s/60|0)+':'+String(s%60|0).padStart(2,'0'):'0:00',same=u=>!/^https?:/.test(u)||u.startsWith(location.origin);
+const toast=m=>{const e=$('#ts');e.textContent=m;e.classList.add('o');clearTimeout(lt);lt=setTimeout(()=>e.classList.remove('o'),3200)};
+const BR=[...Array(20)].map(()=>{const i=document.createElement('i');$('#bars').append(i);return i});
+function rows(){$('#rows').innerHTML=TR.map((t,i)=>`<div class="rw" data-i="${i}" tabindex="0" role="button" aria-label="${t.t}"><span class="n m">${String(i+1).padStart(2,'0')}</span><b>${t.t}<small>${t.a}</small></b><span class="m">${t.g}</span><button tabindex="-1">▶</button></div>`).join('');ui()}
+function play(i,nc){
+ if(!nc&&i==cur&&A){A.paused?A.play():A.pause();ui();return}
+ if(A){A.onerror=A.onended=A.ontimeupdate=null;A.pause()}
+ cur=i;const t=TR[i],cors=!nc&&!same(t.src);A=new Audio();AN=false;
+ try{if(!ctx){ctx=new(window.AudioContext||window.webkitAudioContext)();an=ctx.createAnalyser();an.fftSize=64;an.connect(ctx.destination)}ctx.resume();
+  if(!nc){if(cors)A.crossOrigin='anonymous';ctx.createMediaElementSource(A).connect(an);AN=true}}catch(e){AN=false}
+ const a=A;a.src=t.src;
+ a.onerror=()=>{if(a!==A)return;if(!nc&&cors){play(i,true)}else{toast('تعذّر تشغيل هذه الأغنية. تأكد من الرابط أو الاتصال.');ui()}};
+ a.onended=()=>play((i+1)%TR.length);
+ a.ontimeupdate=()=>{const d=a.duration||0;$('#pi').style.width=(d?a.currentTime/d*100:0)+'%';$('#tm').textContent=fm(a.currentTime)+' / '+fm(d)};
+ a.play().catch(()=>{});a.onplay=a.onpause=ui;ui()}
+function ui(){const pl=A&&!A.paused;document.querySelectorAll('.rw').forEach((r,i)=>{r.classList.toggle('on',i==cur&&pl);r.querySelector('button').textContent=i==cur&&pl?'❚❚':'▶'});
+ if(cur>=0){$('#nt').textContent=TR[cur].t;$('#na').textContent=TR[cur].a+' · '+TR[cur].g}$('#pp').textContent=pl?'❚❚ إيقاف':'▶ تشغيل'}
+$('#rows').onclick=e=>{const r=e.target.closest('.rw');if(r)play(+r.dataset.i)};
+$('#rows').onkeydown=e=>{if(e.key=='Enter'||e.key==' '){const r=e.target.closest('.rw');if(r){e.preventDefault();play(+r.dataset.i)}}};
+$('#pp').onclick=()=>play(cur<0?0:cur);$('#nx').onclick=()=>play((cur+1)%TR.length);$('#pv').onclick=()=>play((cur+TR.length-1)%TR.length);
+$('#sf').onclick=()=>play(Math.floor(Math.random()*TR.length));$('#go').onclick=()=>{play(0);go(2)};
+$('#pg').onclick=e=>{if(A&&A.duration){const r=e.currentTarget.getBoundingClientRect();A.currentTime=A.duration*(r.right-e.clientX)/r.width}};
+$('#fi').onchange=e=>{const fs=[...e.target.files];if(!fs.length)return;const s=TR.length;fs.forEach(f=>TR.push({t:f.name.replace(/\.[^.]+$/,''),a:'من جهازك',g:'ملف محلي',src:URL.createObjectURL(f)}));rows();play(s);toast('أُضيفت '+fs.length+' أغنية.')};
+rows();
+/* ===== التمرير الأفقي والألوان ===== */
+const sc=$('#sc'),trk=$('#trk'),wm=$('#wm'),root=document.documentElement.style;
+const prog=()=>Math.min(1,Math.max(0,scrollY/(sc.offsetHeight-innerHeight)));
+const go=k=>scrollTo({top:k/3*(sc.offsetHeight-innerHeight),behavior:RM?'auto':'smooth'});
+document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>go(+b.dataset.g));$('#lg').onclick=()=>go(0);
+const ss=u=>u*u*(3-2*u),kf=(a,p)=>{const f=p*(a.length-1),i=Math.min(a.length-2,f|0);return a[i]+(a[i+1]-a[i])*ss(f-i)};
+const P=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)),kc=(a,p)=>{const f=p*(a.length-1),i=Math.min(a.length-2,f|0),u=ss(f-i),x=P(a[i]),y=P(a[i+1]);return x.map((v,j)=>v+(y[j]-v)*u)},css=c=>`rgb(${c.map(Math.round)})`;
+const BG=['#E9EAEE','#0B0C11','#3a0610','#760b17'],FG=['#0E0F14','#F4F5F8','#FFFFFF','#FFFFFF'],MM=['#5f6270','#9ea2b0','#f3bcc2','#f3bcc2'];
+const T00=performance.now();let sp=0,draw=null;
+function frame(now){requestAnimationFrame(frame);const p=prog();sp=RM?p:sp+(p-sp)*.08;const w=innerWidth;
+ trk.style.transform=`translateX(${-sp*3*w}px)`;wm.style.transform=`translateX(${-sp*3*w}px)`;$('#pbi').style.transform=`scaleX(${sp})`;
+ root.setProperty('--bg',css(kc(BG,sp)));root.setProperty('--fg',css(kc(FG,sp)));root.setProperty('--m',css(kc(MM,sp)));root.setProperty('--ln',sp<.34?'rgba(14,15,20,.16)':'rgba(255,255,255,.2)');root.setProperty('--gl',kf([0,0,1,1],sp));
+ const pl=A&&!A.paused,t=(now-T00)/1000;
+ if(pl&&AN){an.getByteFrequencyData(fd);let s=0;for(const v of fd)s+=v;lvl+=(s/32/255*1.7-lvl)*.3;BR.forEach((b,i)=>b.style.transform=`scaleY(${Math.max(.06,fd[i%32]/255)})`)}
+ else if(pl){lvl+=((.3+.25*Math.abs(Math.sin(t*4.1)*Math.sin(t*1.3)))-lvl)*.2;BR.forEach((b,i)=>b.style.transform=`scaleY(${.15+.6*Math.abs(Math.sin(t*3+i*.7))*lvl*2})`)}
+ else{lvl*=.9;BR.forEach(b=>b.style.transform='scaleY(.06)')}
+ draw&&draw(t,sp)}
+setTimeout(()=>document.body.classList.add('go'),RM?0:250);
+/* ===== المشهد ثلاثي الأبعاد ===== */
+(function(){
+if(!window.THREE){requestAnimationFrame(frame);return}let R;try{R=new THREE.WebGLRenderer({canvas:$('#c'),antialias:true,alpha:true})}catch(e){requestAnimationFrame(frame);return}
+const lo=innerWidth<700;R.setPixelRatio(Math.min(devicePixelRatio,lo?1.5:2));
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(35,1,.1,100);C.position.z=15;
+const ec=document.createElement('canvas');ec.width=1024;ec.height=512;const g=ec.getContext('2d'),gr=g.createLinearGradient(0,0,0,512);
+gr.addColorStop(0,'#fff');gr.addColorStop(.42,'#8a8f9a');gr.addColorStop(.5,'#0b0c10');gr.addColorStop(1,'#9aa0ab');g.fillStyle=gr;g.fillRect(0,0,1024,512);
+g.fillStyle='#fff';[[60,60,200,150],[380,40,120,200],[640,70,220,130],[900,50,90,190]].forEach(r=>g.fillRect(...r));g.fillStyle='#ff3346';g.fillRect(250,300,150,120);g.fillStyle='#38e8ff';g.fillRect(760,290,110,140);
+const env=new THREE.CanvasTexture(ec);env.mapping=THREE.EquirectangularReflectionMapping;
+const chrome=c=>new THREE.MeshStandardMaterial({color:c||0xffffff,metalness:1,roughness:.12,envMap:env});
+S.add(new THREE.AmbientLight(0xffffff,.35));const key=new THREE.DirectionalLight(0xffffff,1.6);key.position.set(4,6,8);S.add(key);
+const rim=new THREE.PointLight(0x38e8ff,0,40);rim.position.set(-8,2,-3);S.add(rim);const red=new THREE.PointLight(0xff2a3d,0,40);red.position.set(5,-3,6);S.add(red);
+const rbox=(w,r,s)=>{const q=new THREE.BoxGeometry(w,w,w,s,s,s),p=q.attributes.position,v=new THREE.Vector3(),h=w/2-r,lo=new THREE.Vector3(-h,-h,-h),hi=new THREE.Vector3(h,h,h);for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const c=v.clone().clamp(lo,hi);v.sub(c).setLength(r).add(c);p.setXYZ(i,v.x,v.y,v.z)}q.computeVertexNormals();return q};
+const H=new THREE.Group(),star=new THREE.Group();H.add(star);S.add(H);star.add(new THREE.Mesh(new THREE.SphereGeometry(.8,32,24),chrome()));
+const ic=new THREE.IcosahedronGeometry(1,0).attributes.position,Y=new THREE.Vector3(0,1,0),seen={},SP=[];
+const spike=(d,L,r)=>{const m=new THREE.Mesh(new THREE.ConeGeometry(r,L,20),chrome());m.quaternion.setFromUnitVectors(Y,d);star.add(m);SP.push({m,d,h:L/2})};
+for(let i=0;i<ic.count;i++){const v=new THREE.Vector3().fromBufferAttribute(ic,i).normalize(),k=v.toArray().map(n=>n.toFixed(2)).join();if(!seen[k]){seen[k]=1;spike(v,1.8,.3)}}
+for(let i=0;i<ic.count;i+=3){const v=new THREE.Vector3();for(let j=0;j<3;j++)v.add(new THREE.Vector3().fromBufferAttribute(ic,i+j));spike(v.normalize(),1.1,.2)}
+const ring=new THREE.Group(),CB=[],N=22,cg=rbox(.9,.14,lo?4:6),kg=rbox(.55,.07,4);ring.rotation.x=.3;H.add(ring);
+const rm=new THREE.MeshPhysicalMaterial({color:0xd8202c,roughness:.26,metalness:.05,clearcoat:1,clearcoatRoughness:.08,envMap:env,envMapIntensity:1.15}),
+ wm2=new THREE.MeshPhysicalMaterial({color:0xf3f3f6,roughness:.18,clearcoat:1,envMap:env}),bm=chrome(0x15151b);
+for(let i=0;i<N;i++){const m=new THREE.Mesh(cg,rm),a=i/N*6.283;
+ if(i%4<3){const k=new THREE.Mesh(kg,i%4==1?bm:wm2);k.scale.z=.3;k.position.z=.46;m.add(k)}
+ m.userData={T:new THREE.Vector3(Math.cos(a)*3.9,Math.sin(a)*3.9,0),F:new THREE.Vector3((Math.random()-.5)*26,(Math.random()-.5)*15,(Math.random()-.5)*9),r:Math.random()*4+1,a};ring.add(m);CB.push(m)}
+const cm=chrome();cm.emissive=new THREE.Color(0x38e8ff);cm.emissiveIntensity=0;const lg=new THREE.TorusGeometry(.34,.095,16,32),CH=[],X=new THREE.Vector3(1,0,0),NL=64,SPC=.56,LL=NL*SPC;
+for(let i=0;i<NL;i++){const m=new THREE.Mesh(lg,cm);m.scale.x=1.5;S.add(m);CH.push(m)}
+const CK=['#15151b','#d2d6df','#38e8ff','#38e8ff'],tk=new THREE.Color(),cc=new THREE.Color();
+const size=()=>{R.setSize(innerWidth,innerHeight,false);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()};size();addEventListener('resize',size);
+let mx=0,my=0,pv=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1});
+const ez=p=>1-Math.pow(1-p,4);
+const pos=(x,t,A_,yb,z0)=>new THREE.Vector3(x,yb+A_*Math.sin(x*.38+t*.7),z0+A_*1.3*Math.cos(x*.3+t*.5));
+draw=(t,sp)=>{const mb=innerWidth<800,xs=Math.min(1,C.aspect/1.78),T=RM?0:t,sv=sp-pv;pv=sp;
+ const L=lvl,x=mb?0:kf([-3.0,-3.6,-3.3,0],sp)*xs,y=mb?kf([2.6,2.9,2.7,2.4],sp):kf([.1,2.3,0,1.3],sp),s=kf([1,.5,1,.6],sp)*(mb?.6:1);
+ H.position.set(x,y,0);H.scale.setScalar(s);H.rotation.set(my*.12,mx*.18,0);star.rotation.set(T*.12,T*.3+sp*6,0);star.scale.setScalar(1+L*.14);
+ SP.forEach((o,i)=>{const sy=1+L*.7*(.5+.5*Math.sin(i*1.7+t*9));o.m.scale.y=sy;o.m.position.copy(o.d).multiplyScalar(.6+o.h*sy)});
+ ring.rotation.z=T*.14+sp*3;
+ CB.forEach((m,i)=>{const u=m.userData,q=Math.min(1,Math.max(0,(t-.4-i*.02)/2.6)),e=RM?1:ez(q);m.position.lerpVectors(u.F,u.T,e);m.rotation.set((1-e)*u.r*5+(RM?0:Math.sin(T+i)*.08),(1-e)*u.r*4+(RM?0:Math.cos(T*.8+i)*.08),u.a+(1-e)*u.r);m.scale.setScalar(1+L*.4*(i%3?.35:1))});
+ const A_=kf([1.2,.1,.12,.2],sp),yb=kf([-1.7,2.9,-2.5,2.4],sp),z0=kf([1.2,-1.5,-1,-1],sp);
+ CH.forEach((m,i)=>{const rel=(((i*SPC-sp*52)%LL)+LL)%LL-LL/2,a=pos(rel,T,A_,yb,z0),b=pos(rel+.05,T,A_,yb,z0);m.position.copy(a);m.quaternion.setFromUnitVectors(X,b.sub(a).normalize());m.rotateX(i%2?1.5708:0)});
+ const f=sp*3,i0=Math.min(2,f|0);tk.set(CK[i0]);cc.set(CK[i0+1]);tk.lerp(cc,ss(f-i0));cm.color.copy(tk);
+ cm.emissiveIntensity=kf([0,0,1,1],sp)*(.7+L*1.2);rim.intensity=kf([.3,.8,2.2,2.2],sp)*(1+L);red.intensity=kf([.4,0,1.4,1.4],sp);
+ R.render(S,C)};
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
